@@ -286,15 +286,12 @@
 // app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 
 
-
-
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const multer = require("multer");
 const path = require("path");
-// ✅ 1. Import the built-in 'fs' (filesystem) module
-const fs = require("fs").promises; 
+const fs = require("fs").promises; // For deleting old image files
 require("dotenv").config();
 
 const app = express();
@@ -305,20 +302,18 @@ app.use(express.json());
 // ===== MULTER SETUP (Profile Image Upload) =====
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, "uploads/"); // Save images in uploads folder
+    cb(null, "uploads/"); // Save uploaded images inside 'uploads/' folder
   },
   filename: (req, file, cb) => {
-    cb(null, Date.now() + path.extname(file.originalname)); // Unique file name
+    cb(null, Date.now() + path.extname(file.originalname)); // Generate unique filename using timestamp
   },
 });
 const upload = multer({ storage });
 
-// Serve uploaded images statically
+// Serve uploaded images statically (accessible via /uploads/<filename>)
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// ===== MODELS (Defined for context, ensure separate files are correct) =====
-// NOTE: Assuming User model is imported from ./models/User
-// For this example, we'll define a placeholder here for the Mongoose model
+// ===== MODELS (User, Campaign, Donation, NgoUser) =====
 const userSchema = new mongoose.Schema({
   username: String,
   phone: String,
@@ -343,15 +338,18 @@ mongoose.connect(process.env.MONGO_URI, {
 .then(() => console.log("✅ MongoDB connected"))
 .catch(err => console.error(err));
 
-// ===== AUTH ROUTES (Kept for completeness) =====
+/* ==================== AUTH ROUTES ==================== */
 
-// Register
+// 📌 REGISTER a new user
 app.post("/register", async (req, res) => {
   try {
     const { username, phone, email, password } = req.body;
+
+    // Check if user already exists with the same email
     const existing = await User.findOne({ email });
     if (existing) return res.status(400).json({ error: "User already exists" });
 
+    // Save new user to DB
     const newUser = new User({ username, phone, email, password });
     await newUser.save();
 
@@ -361,11 +359,13 @@ app.post("/register", async (req, res) => {
   }
 });
 
-// Login
+// 📌 LOGIN an existing user
 app.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
+    // Match user by email + password
+    
     const user = await User.findOne({ email, password });
     if (!user) return res.status(401).json({ error: "Invalid email or password" });
 
@@ -375,9 +375,9 @@ app.post("/login", async (req, res) => {
   }
 });
 
-// ===== USERS ROUTES (Only relevant routes shown) =====
+/* ==================== USER ROUTES ==================== */
 
-// Get user by ID
+// 📌 GET user by ID
 app.get("/users/:id", async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
@@ -388,66 +388,48 @@ app.get("/users/:id", async (req, res) => {
   }
 });
 
-// Update user profile (username, email, bio, phone, address, image)
+// 📌 UPDATE user profile (text fields + profile image)
 app.put("/users/:id", upload.single("image"), async (req, res) => {
   try {
-    const { 
-      username, email, bio, phone, address_street, address_cityzip, 
-      imageUrl // Capture imageUrl sent from frontend
-    } = req.body;
+    const { username, email, bio, phone, address_street, address_cityzip, imageUrl } = req.body;
 
-    // ✅ 2. Find the user before updating to get the old image path
+    // Find user first
     const userToUpdate = await User.findById(req.params.id);
     if (!userToUpdate) return res.status(404).json({ error: "User not found" });
 
-    const updateData = { username, email, bio, phone, address_street, address_cityzip }; 
-
-    // 3. Handle image removal logic
+    const updateData = { username, email, bio, phone, address_street, address_cityzip };
     let oldImagePath = userToUpdate.imageUrl;
     let imageRemoved = false;
-    
-    // If the frontend explicitly set imageUrl to "" (empty string), the user removed the photo.
+
+    // If frontend explicitly removes image
     if (imageUrl === "") {
-        if (oldImagePath) {
-            imageRemoved = true;
-        }
-        updateData.imageUrl = ""; // Set DB path to empty
+        if (oldImagePath) imageRemoved = true;
+        updateData.imageUrl = "";
     } else if (imageUrl !== undefined) {
-        // If frontend sends an existing path (e.g., if only text fields were edited)
+        // If frontend keeps same existing path
         updateData.imageUrl = imageUrl;
     }
-    
-    // 4. Handle new file upload (highest priority)
+
+    // If a new file uploaded, replace old image
     if (req.file) {
-        // If a new file is uploaded, we treat the current DB image as old
         oldImagePath = userToUpdate.imageUrl;
-        imageRemoved = true; // Mark old image for deletion
-        
-        // Update DB with the new image path
+        imageRemoved = true;
         updateData.imageUrl = `/uploads/${req.file.filename}`;
     }
 
-    // ✅ 5. Delete the old file from the filesystem if an image was removed/replaced
+    // Delete old image from filesystem if replaced/removed
     if (imageRemoved && oldImagePath && oldImagePath.startsWith("/uploads/")) {
         try {
             const absolutePath = path.join(__dirname, oldImagePath);
             await fs.unlink(absolutePath);
-            console.log(`Successfully deleted old image file: ${absolutePath}`);
+            console.log(`🗑️ Deleted old image: ${absolutePath}`);
         } catch (error) {
-            // Ignore if file doesn't exist (EENOENT), but log other errors
-            if (error.code !== 'ENOENT') { 
-                console.error("Error deleting old file:", error);
-            }
+            if (error.code !== 'ENOENT') console.error("Error deleting old file:", error);
         }
     }
-    
-    // 6. Perform the final database update
-    const updatedUser = await User.findByIdAndUpdate(
-      req.params.id,
-      updateData,
-      { new: true }
-    );
 
+    // Save updated user in DB
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, updateData, { new: true });
     res.json(updatedUser);
   } catch (err) {
     console.error("User update failed:", err);
@@ -455,21 +437,22 @@ app.put("/users/:id", upload.single("image"), async (req, res) => {
   }
 });
 
-// ===== CAMPAIGNS, DONATIONS, etc. (Other routes kept for completeness) =====
+/* ==================== CAMPAIGN ROUTES ==================== */
 
+// 📌 GET all campaigns (sorted by createdAt, includes NGO name)
 app.get("/api/campaigns", async (req, res) => {
   try {
     const campaigns = await Campaign.find()
       .populate("ngoId", "orgName")
       .sort({ createdAt: 1 })
       .lean();
-
     res.json(campaigns);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
+// 📌 CREATE a new campaign
 app.post("/api/campaigns", async (req, res) => {
   try {
     const newCampaign = new Campaign(req.body);
@@ -480,16 +463,19 @@ app.post("/api/campaigns", async (req, res) => {
   }
 });
 
+/* ==================== DONATION ROUTES ==================== */
+
+// 📌 CREATE a donation for a campaign
 app.post("/api/donations", async (req, res) => {
   try {
-    const {
-      donorId, campaignId, donorName, donorEmail, donorPhone, donorAddress,
-      donationType, amount, paymentMethod, transactionId, details, message, isAnonymous
-    } = req.body;
+    const { donorId, campaignId, donorName, donorEmail, donorPhone, donorAddress,
+      donationType, amount, paymentMethod, transactionId, details, message, isAnonymous } = req.body;
 
+    // Ensure campaign exists
     const campaign = await Campaign.findById(campaignId);
     if (!campaign) return res.status(404).json({ error: "Campaign not found" });
 
+    // Save donation
     const newDonation = new Donation({
       donorId, campaignId, ngoId: campaign.ngoId, donorName, donorEmail,
       donorPhone, donorAddress, donationType, amount, paymentMethod,
@@ -503,16 +489,17 @@ app.post("/api/donations", async (req, res) => {
   }
 });
 
+// 📌 GET all donations for an NGO (by NGO ID)
 app.get("/api/donations/ngo/:ngoId", async (req, res) => {
   try {
-    const donations = await Donation.find({ ngoId: req.params.ngoId })
-      .populate("campaignId");
+    const donations = await Donation.find({ ngoId: req.params.ngoId }).populate("campaignId");
     res.json(donations);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
+// 📌 GET all donations made by a donor (by donor ID, with campaign & NGO info)
 app.get("/api/donations/donor/:donorId", async (req, res) => {
   try {
     const donations = await Donation.find({ donorId: req.params.donorId })
@@ -522,13 +509,13 @@ app.get("/api/donations/donor/:donorId", async (req, res) => {
         populate: { path: "ngoId", select: "orgName" }
       })
       .lean();
-
     res.json(donations);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
+// 📌 DELETE (Cancel) a donation (only allowed within 5 days)
 app.delete("/api/donations/:id", async (req, res) => {
   try {
     const donation = await Donation.findById(req.params.id);
@@ -538,6 +525,7 @@ app.delete("/api/donations/:id", async (req, res) => {
     const donationDate = new Date(donation.donationDate);
     const diffDays = Math.floor((now - donationDate) / (1000 * 60 * 60 * 24));
 
+    // Restrict cancellation to within 5 days
     if (diffDays > 5) {
       return res.status(400).json({ error: "Cannot cancel donation after 5 days" });
     }
@@ -549,6 +537,6 @@ app.delete("/api/donations/:id", async (req, res) => {
   }
 });
 
-// ===== START SERVER =====
+/* ==================== START SERVER ==================== */
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
