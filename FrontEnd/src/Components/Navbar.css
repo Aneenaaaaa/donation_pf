@@ -15,7 +15,7 @@
 }
 
 .navbar-title .navbar-brand {
-  color: #1d4ed8;
+  color: #228B22;
   font-size: 24px;
   font-weight: 700;
   text-decoration: none;
@@ -46,7 +46,7 @@
 }
 
 .navbar-links a.active {
-  background-color: #1d4ed8;
+  background-color: #228B22;
   color: white;
   font-weight: bold;
 }

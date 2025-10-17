@@ -51,7 +51,7 @@
 }
 
 .campaign-content button {
-  background-color: #2563eb;
+  background-color: #228B22;
   color: white;
   padding: 0.5rem 1rem;
   border: none;
@@ -60,5 +60,5 @@
 }
 
 .campaign-content button:hover {
-  background-color: #1d4ed8;
+  background-color: #35e035;
 }
