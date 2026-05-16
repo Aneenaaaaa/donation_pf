@@ -1,0 +1,182 @@
+/* CreateCampaignPage.css */
+
+/* Container to ensure form appears below navbar and centers content */
+.create-page-container {
+    width: 100%;
+    /* FIX: Reduced excessive padding-top for better alignment */
+    padding-top: 4rem; 
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 4rem;
+    background-color: #f1f4f8; /* Light gray-blue background */
+    min-height: 100vh; /* Use full viewport height */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: flex-start; /* Start from the top vertically */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Wrapper for the form to constrain width and style it */
+.create-form-wrapper {
+    width: 100%;
+    max-width: 700px; /* Slightly reduced max width for focus */
+    background-color: white;
+    border-radius: 12px; /* Smoother corners */
+    padding: 2.5rem; /* Increased padding */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Deeper shadow */
+}
+
+/* Form header */
+.create-form-wrapper h2 {
+    text-align: center;
+    color: #2d8f55; /* Primary Green */
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+}
+
+/* Message box (success / error) */
+.message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.message.success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+/* Form group styling */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: 0.8rem 1rem;
+    border: 1px solid #dcdcdc; /* Lighter border */
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2d8f55;
+    box-shadow: 0 0 0 3px rgba(45, 143, 85, 0.2);
+}
+
+.input-error {
+    border-color: #dc3545 !important;
+}
+
+.error-text {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.3rem;
+}
+
+/* Row for two inputs side by side (start/end date) */
+.form-row {
+    display: flex;
+    gap: 1.5rem; /* Increased gap */
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1; /* Allows form groups inside row to share space */
+    min-width: 250px; /* Ensure inputs don't get too narrow on desktop */
+}
+
+/* Image preview section */
+.image-preview {
+    margin: 1.5rem 0;
+    text-align: center;
+    padding: 1rem;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+}
+
+.preview-img {
+    max-width: 100%;
+    max-height: 250px; /* Slightly reduced max height */
+    object-fit: contain;
+    border-radius: 8px;
+    margin-top: 0.8rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Readonly input styling */
+.readonly-input {
+    background-color: #f8f9fa;
+    cursor: default;
+    color: #6c757d;
+}
+
+/* Submit button styling */
+.submit-btn {
+    width: 100%;
+    padding: 1rem; /* Larger padding */
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #2d8f55; /* Primary Green */
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background-color: #247545; /* Darker green on hover */
+    transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+    background-color: #a0c3e6;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .create-page-container {
+        padding: 2rem 1rem; /* More compact padding on mobile */
+    }
+    .create-form-wrapper {
+        padding: 1.5rem;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0; /* Remove gap when stacking */
+    }
+    .form-row .form-group {
+        min-width: 100%;
+    }
+    .create-form-wrapper h2 {
+        font-size: 1.75rem;
+    }
+}

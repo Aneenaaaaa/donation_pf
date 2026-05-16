@@ -109,7 +109,7 @@ function RegisterForm() {
         </button>
 
         <p className="redirect-link">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account? <Link to="/login-donor">Login</Link>
         </p>
       </form>
     </div>

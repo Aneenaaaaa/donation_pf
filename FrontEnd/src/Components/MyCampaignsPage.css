@@ -1,0 +1,150 @@
+/* MyCampaignsPage.css */
+
+/* Global resets if needed */
+
+
+/* Container that breaks out to full width, and pushes content below navbar */
+.my-campaigns-container {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+  box-sizing: border-box;
+
+  padding: 80px 20px 20px; /* top padding: adjust for navbar height */
+  background-color: #f9f9f9;
+  min-height: 100vh;
+}
+
+/* Header */
+.my-campaigns-container h2 {
+  margin-bottom: 20px;
+  color: #222;
+  text-align: center;
+}
+
+/* Loading / error / no campaigns */
+.loading,
+.error,
+.no-campaigns {
+  padding: 20px;
+  font-size: 18px;
+  color: #666;
+  text-align: center;
+}
+
+/* List of cards */
+.campaign-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Individual campaign card */
+.campaign-card {
+  background: white;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 320px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-card h3 {
+  margin: 0;
+  color: #333;
+}
+
+.campaign-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Expanded section */
+.expanded-section {
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+/* Container for buttons */
+.campaign-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+/* Details toggle button */
+.details-btn {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.details-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Delete icon button */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #d9534f;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.delete-btn:hover {
+  color: #c9302c;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .campaign-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .campaign-card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .my-campaigns-container {
+    position: static;
+    margin: 0;
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding-top: 80px;
+  }
+
+  .campaign-actions {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .details-btn,
+  .delete-btn {
+    width: 100%;
+    text-align: center;
+}
+}

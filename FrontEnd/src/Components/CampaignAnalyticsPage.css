@@ -1,0 +1,141 @@
+/* CampaignAnalyticsPage.css */
+
+/* Reset and full page setup */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Full-width container */
+.analytics-container {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  box-sizing: border-box;
+  padding: 60px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f7f9fc;
+  min-height: 100vh;
+}
+
+/* Header */
+.analytics-container h2 {
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* Stats grid layout */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Stat card styling */
+.stat-card {
+  background: white;
+  flex: 1 1 180px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Stat card hover effect for clickable ones */
+.stat-card.clickable {
+  cursor: pointer;
+}
+.stat-card.clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Headings and values */
+.stat-card h3 {
+  margin-bottom: 12px;
+  color: #555;
+  font-weight: 600;
+}
+.stat-card p {
+  font-size: 24px;
+  color: #111;
+  margin: 0;
+}
+
+/* Special highlight for top campaign */
+.top-campaign {
+  background-color: #e0f7fa;
+}
+
+/* Progress bar section */
+.progress-summary {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+.progress-bar-container {
+  width: 100%;
+  height: 20px;
+  background-color: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.progress-bar {
+  height: 100%;
+  background-color: #007bff;
+  border-radius: 10px 0 0 10px;
+  transition: width 0.5s ease;
+}
+.progress-summary p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #444;
+}
+
+/* Donor details modal or section */
+.donor-details {
+  margin-top: 30px;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.donor-details h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #333;
+}
+.donor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.donor-table th, .donor-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+.donor-table th {
+  background-color: #f0f0f0;
+}
+.donor-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .stats-grid {
+    flex-direction: column;
+  }
+  .progress-summary {
+    margin: 0 10px;
+  }
+  .donor-table th, .donor-table td {
+    font-size: 12px;
+ }
+}

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Profile.css";
-
+ 
 // Mock component for the Edit functionality
 const EditIcon = ({ onClick, isEditing }) => (
     <button type="button" className="edit-icon" onClick={onClick}>
@@ -152,6 +152,7 @@ const Profile = () => {
   };
 
   return (
+   
     <div className="profile-page">
       <h1 className="page-title">Account</h1>
 
@@ -209,6 +210,7 @@ const Profile = () => {
       </div>
       
     </div>
+    
   );
 };
 

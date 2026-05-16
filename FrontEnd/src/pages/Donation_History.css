@@ -1,104 +1,144 @@
 .donation-history-container {
-  max-width: 1100px;
-  margin: 50px auto; /* moved a bit down from top */
-  padding: 30px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: #f9fafc;
-  border-radius: 12px; /* slightly rounded container */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* subtle shadow for depth */
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    /* Use font consistent with the form for better look and feel */
+    font-family: Arial, sans-serif;
+    background: #f9fff9; /* Very light green background, consistent with form's gradient base */
+    border-radius: 18px; /* Slightly larger radius, matching the form container */
+    /* Green-tinted shadow for depth */
+    box-shadow: 0 8px 28px rgba(34, 139, 34, 0.15);
+    border: 2px solid rgba(34, 139, 34, 0.15); /* Subtle border matching the form */
 }
 
 .donation-history-container h1 {
-  font-size: 28px; /* larger title */
-  margin-bottom: 30px;
-  font-weight: 700;
-  color: #0077cc; /* highlighted blue */
-  text-align: center; /* center the title */
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* subtle shadow */
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #228B22; /* Primary Forest Green for the main title */
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(34, 139, 34, 0.1); /* Subtle shadow using theme color */
+    letter-spacing: 0.5px;
 }
 
 /* ===== Table Layout ===== */
 .donation-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px; /* Consistent rounded corners */
+    overflow: hidden;
+    /* Green-tinted shadow for the table block */
+    box-shadow: 0 4px 15px rgba(34, 139, 34, 0.1);
 }
 
 /* Table Head */
 .donation-table thead {
-  background: #f4f6f8;
+    background: #e9f5e9; /* Very light green background for table header */
 }
 
 .donation-table thead th {
-  text-align: left;
-  padding: 16px 18px; /* slightly more padding */
-  font-size: 15px;
-  font-weight: 600;
-  color: #555;
-  border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    padding: 16px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #176617; /* Darker green for header text */
+    border-bottom: 2px solid rgba(34, 139, 34, 0.2); /* Thicker, green-tinted separator */
 }
 
 /* Table Rows */
 .donation-table tbody tr {
-  border-bottom: 1px solid #f0f0f0;
-  transition: background 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s ease;
 }
 
 .donation-table tbody tr:hover {
-  background: #f0f8ff; /* soft highlight on hover */
+    background: #f5fff5; /* Soft light green highlight on hover */
 }
 
 /* Table Cells */
 .donation-table td {
-  padding: 16px 18px;
-  font-size: 14px;
-  color: #333;
+    padding: 16px 18px;
+    font-size: 14px;
+    color: #333;
 }
 
 /* Amount highlight */
 .donation-table .amount {
-  font-weight: 600;
-  color: #0077cc;
+    font-weight: 700;
+    color: #228B22; /* Highlight amount with Primary Green */
 }
 
-/* Status */
+/* Status: Active (Success) */
 .status-active {
-  background: #e6f7ee;
-  color: #2e8b57;
-  padding: 5px 12px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
+    background: #e6f7ee;
+    color: #2e8b57;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
+/* Status: Expired (Neutral/Inactive) - Changed from blue to a neutral grey tone */
 .status-expired {
-  background: #fdecec;
-  color: #2563eb;
-  padding: 5px 12px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
+    background: #f3f3f3;
+    color: #555;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
-/* Action Buttons */
+/* Action Buttons Base */
 .action-btn {
-  border: none;
-  padding: 6px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.2s ease;
+    border: none;
+    padding: 8px 16px; /* Increased padding slightly */
+    border-radius: 8px; /* Slightly more rounded button edges */
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    margin-right: 8px; /* Space between buttons */
 }
 
+/* Primary Action Button (e.g., Cancel/Main action) */
 .cancel-btn {
-  background: #228B22;
-  color: #fff;
+    background: #228B22;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(34, 139, 34, 0.2);
 }
 
 .cancel-btn:hover {
-  background: #35e035;
+    background: #176617; /* Darker green on hover */
+    transform: translateY(-1px);
+    box-shadow: 0 6px 10px rgba(34, 139, 34, 0.3);
+}
+
+/* Secondary Action Button (e.g., View Details) - Added for consistency */
+.view-btn {
+    background: transparent;
+    color: #176617;
+    border: 2px solid #228B22;
+}
+
+.view-btn:hover {
+    background: #e9f5e9;
+    color: #0f4d0f;
+    border-color: #176617;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .donation-history-container {
+        padding: 15px;
+    }
+    
+    .donation-history-container h1 {
+        font-size: 24px;
+    }
+
+    /* Stack buttons on small screens if necessary, though it depends on React implementation */
+    .donation-table td, .donation-table th {
+        padding: 12px;
+    }
 }

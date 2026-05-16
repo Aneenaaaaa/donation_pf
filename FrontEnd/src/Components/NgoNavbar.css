@@ -1,0 +1,98 @@
+/* Navbar container */
+.navbar {
+  background-color: #fff;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #228B22;
+  position: fixed; /* stays on top while scrolling */
+  top: 0;
+  z-index: 10;
+  width: 100%;
+}
+
+/* Brand / Logo */
+.navbar-brand {
+  color: #228B22;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* Links Container */
+.navbar-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Links */
+.navbar-links a {
+  color: #228B22;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s ease;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* Hover */
+.navbar-links a:hover {
+  color: #fff;
+  background-color: #228B22;
+}
+
+/* Active link */
+.navbar-links a.active {
+  font-weight: 600;
+  color: #fff;
+  background-color: #228B22;
+}
+
+/* Dropdown (Optional if you add later) */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  animation: dropdownFade 0.25s ease;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #228B22;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s ease;
+  border-radius: 4px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #228B22;
+  color: #fff;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

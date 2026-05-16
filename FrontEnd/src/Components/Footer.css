@@ -1,34 +1,88 @@
+/* Footer.css */
+
+/* Main footer container */
 .footer {
-  background-color: #228B22; /* Green background */
-  color: #fff; /* White text */
-  padding: 80px 20px; /* Increased vertical padding */
+  background: linear-gradient(to top, #3ea13e, #6fc36f, #a8e6a8); /* soft green gradient to match header tone */
+  color: #043d04; /* deep green text for balance */
+  padding: 35px 20px;
   text-align: center;
-  position: relative;
-  bottom: 0;
-  width: 100%;
-  height: auto; /* adjusts to content */
-  border-top: 2px solid #176617; /* darker green top border */
+  font-family: 'Inter', sans-serif;
+  border-top: 2px solid #1d791d; /* thin border for separation */
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
 }
 
-
+/* Footer content wrapper */
 .footer-content {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
+/* Footer text */
+.footer-content p {
+  margin: 5px 0;
+  font-size: 15px;
+  color: #0b3d0b;
+  letter-spacing: 0.3px;
+  opacity: 0.9;
+}
+
+/* Footer links */
 .footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
   margin-top: 10px;
 }
 
 .footer-links a {
-  margin: 0 12px;
-  color: #fff; /* white links */
+  color: #0d5a0d;
   text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Animated underline */
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #0d5a0d;
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover::after {
+  width: 100%;
 }
 
 .footer-links a:hover {
-  color: #f0f0f0; /* slightly lighter white on hover */
+  color: #024d02;
+  transform: translateY(-2px);
+}
+
+/* Subtle hover elevation for footer */
+.footer:hover {
+  box-shadow: 0 -10px 25px rgba(0, 100, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .footer-links {
+    gap: 15px;
+    font-size: 13px;
+  }
+
+  .footer-content p {
+    font-size: 13px;
+  }
 }

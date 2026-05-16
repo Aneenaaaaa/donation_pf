@@ -1,0 +1,201 @@
+/* 🌿 Profile Page Styling (Matching DonationPlatform Theme) */
+.profile-container {
+    width: 100vw;
+    min-height: 100vh;
+    /* Using the NGO green background gradient */
+    background: linear-gradient(180deg, #e9fbee 0%, #f8fff9 100%);
+    padding: 90px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+}
+
+/* 🪞 Profile Card */
+.profile-card {
+    background: #ffffff;
+    border-radius: 24px;
+    max-width: 750px;
+    width: 100%;
+    padding: 50px 40px;
+    /* Green-tinted shadow */
+    box-shadow: 0 10px 35px rgba(34, 139, 34, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    right: -30%;
+    width: 300px;
+    height: 300px;
+    /* Using the Forest Green theme color for the background swirl */
+    background: radial-gradient(circle at top right, rgba(34, 139, 34, 0.15), transparent);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.profile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(34, 139, 34, 0.15);
+}
+
+/* 🌸 Heading */
+.profile-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #176617; /* Darker theme green */
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 35px;
+    border-bottom: 2px solid #cfead9; /* Light green separator */
+    padding-bottom: 10px;
+    letter-spacing: 0.5px;
+    z-index: 1;
+}
+
+/* 🖼 Profile Image */
+.profile-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 5px solid #b8eacb;
+    object-fit: cover;
+    margin: 0 auto 30px;
+    display: block;
+    transition: transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(34, 139, 34, 0.2);
+}
+
+.profile-image:hover {
+    transform: scale(1.08);
+}
+
+/* 📝 Details */
+.profile-detail {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    z-index: 1;
+}
+
+.profile-label {
+    color: #228B22; /* Primary Forest Green */
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+/* ✏️ Input Fields */
+.profile-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cfead9;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 18px;
+    transition: all 0.3s ease;
+    background-color: #fcfffd;
+}
+
+.profile-input:focus {
+    outline: none;
+    border-color: #228B22;
+    box-shadow: 0 0 0 4px rgba(34, 139, 34, 0.15);
+}
+
+/* 🎨 Buttons - MODIFIED STYLES */
+.edit-btn,
+.save-btn {
+    /* Common button appearance */
+    background: linear-gradient(135deg, #228B22, #176617);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    
+    /* Common positioning/layout */
+    margin-top: 25px; 
+    max-width: 150px; /* Limits max size */
+    width: 100%; /* Default width for block elements, overridden below */
+}
+
+/* Individual sizing and display overrides */
+.edit-btn {
+    width: 60px; /* Specific width for the 'Edit'/'Cancel' button */
+    display: inline-block; /* Essential for it to work inside the flex header */
+}
+.save-btn {
+    width: fit-content; /* Allows it to shrink to content size */
+    display: block; /* Forces it to take its own line */
+    margin: 25px auto 0; /* Centers it horizontally and applies top margin */
+}
+
+/* Hover Style: Removed background color change, only keeps the lift effect */
+.edit-btn:hover,
+.save-btn:hover {
+    background: linear-gradient(135deg, #228B22, #176617); /* Resets to default color */
+    transform: translateY(-2px);
+}
+
+/* 🚪 Logout Button */
+.logout-btn {
+    background: linear-gradient(135deg, #ef5350, #c62828);
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-top: 35px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #d32f2f, #8e0000);
+    transform: translateY(-2px);
+}
+
+/* 💬 Status Texts */
+.loading-text,
+.error-text {
+    text-align: center;
+    margin-top: 120px;
+    font-size: 18px;
+    color: #4caf50;
+    font-weight: 500;
+}
+
+.error-text {
+    color: #e53935;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .profile-card {
+        padding: 35px 20px;
+    }
+
+    .profile-heading {
+        font-size: 1.6rem;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile-image {
+        width: 110px;
+        height: 110px;
+    }
+}

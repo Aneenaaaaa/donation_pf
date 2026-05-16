@@ -3,62 +3,82 @@
   background-color: #f3f4f6;
 }
 
+/* Updated Heading */
 .campaigns-heading {
   text-align: center;
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
+  font-size: 2.3rem;        /* slightly bigger */
+  font-weight: 600;         /* increased weight */
+  margin-bottom: 2rem;
+  color: #228B22;
+  text-decoration: none;    /* underline removed */
 }
 
+.campaigns-heading,
+.campaigns-heading h2 {
+  text-decoration: none !important;
+}
+
+
+/* Campaign Cards Container */
 .campaigns-container {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: 2.5rem;              /* increase gap slightly */
 }
 
+/* Updated Card Width */
 .campaign-card {
-  width: 300px;
+  width: 400px;             /* increased width */
   background-color: white;
-  border-radius: 12px;
+  border-radius: 20px;      /* slightly more curved */
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .campaign-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 .campaign-card img {
   width: 100%;
-  height: 180px;
+  height: 220px;             /* increased height for a larger image */
   object-fit: cover;
 }
 
+/* Content */
 .campaign-content {
-  padding: 1rem;
+  padding: 1.2rem;
 }
 
 .campaign-content h3 {
-  margin: 0.5rem 0;
-  font-size: 1.2rem;
+  margin: 0.6rem 0;
+  font-size: 1.35rem;
+  color: #1e7a1e;
+  font-weight: 600;
 }
 
 .campaign-content p {
-  font-size: 0.95rem;
-  color: #555;
+  font-size: 1rem;
+  color: #444;
   margin-bottom: 1rem;
 }
 
+/* Button */
 .campaign-content button {
   background-color: #228B22;
   color: white;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.2rem;
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .campaign-content button:hover {
-  background-color: #35e035;
+  background-color: #1e7a1e;
+  transform: scale(1.05);
 }

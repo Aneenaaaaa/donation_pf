@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router-dom';
 
 const images = [
   
-  require('../assets/hands.jpg'),
-  require('../assets/download.jpg'),
-  require('../assets/Hunger.jpg')
+  require('../assets/image_1.jpg'),
+  require('../assets/image_2.jpg'),
+  require('../assets/image_7.jpg')
 ];
 
 const Hero = () => {

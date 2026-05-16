@@ -1,0 +1,149 @@
+/* ===== NgoDashboard Styles (Enhanced) ===== */
+
+/* Main dashboard container */
+.ngo-dashboard {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem 1rem 2rem 1rem;
+  background: linear-gradient(135deg, #e8f5e9, #ffffff); /* soft green gradient */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 80px; /* Space for fixed button */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center; /* Center align */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Welcome message */
+.ngo-dashboard .welcome-message {
+  font-size: 2rem;
+  color: #2e7d32;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+/* Highlighted username */
+.ngo-dashboard .username-highlight {
+  color: #1b5e20;
+  font-weight: bold;
+}
+
+/* Floating "+" button */
+.ngo-dashboard .add-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  color: white;
+  border: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.20);
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ngo-dashboard .add-button:hover {
+  transform: scale(1.12) rotate(5deg);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+}
+
+/* Campaigns grid */
+.ngo-dashboard .recent-campaigns-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  width: 95%;
+  justify-items: center;
+}
+
+/* Campaign card */
+.ngo-dashboard .campaign-card {
+  background: linear-gradient(180deg, #ffffff, #f1f8e9);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  width: 350px;
+}
+
+.ngo-dashboard .campaign-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Image in card */
+.ngo-dashboard .campaign-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ngo-dashboard .campaign-card:hover .campaign-image {
+  transform: scale(1.05);
+}
+
+/* Title under image */
+.ngo-dashboard .campaign-title {
+  margin: 0.7rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2e7d32;
+  transition: color 0.3s ease;
+}
+
+.ngo-dashboard .campaign-card:hover .campaign-title {
+  color: #1b5e20;
+}
+
+/* Mobile responsive adjustments */
+@media screen and (max-width: 480px) {
+  .ngo-dashboard .add-button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    top: 16px;
+    right: 16px;
+  }
+
+  .ngo-dashboard .welcome-message {
+    font-size: 1.6rem;
+  }
+
+  .ngo-dashboard .campaign-card {
+    width: 90%;
+  }
+}
+
+/* Floating "+" button */
+.ngo-dashboard .add-button {
+  position: fixed;
+  top: 85px;       /* moved down from 20px to 85px */
+  right: 20px;
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  color: white;
+  border: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.20);
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}

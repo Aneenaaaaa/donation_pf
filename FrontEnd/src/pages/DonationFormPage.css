@@ -1,47 +1,170 @@
+/* Form container - Corrected to match React component class */
 .donation-form-page {
-  max-width: 500px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: #f1f5f9;
-  border-radius: 8px;
+    max-width: 420px; /* Compact width from NGO theme */
+    width: 90%; /* Responsive safety */
+    background: linear-gradient(180deg, #ffffff 0%, #f9fff9 100%);
+    padding: 38px 44px;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(34, 139, 34, 0.15);
+    border: 2px solid rgba(34, 139, 34, 0.35);
+    margin: 40px auto; /* Centering the form block on the page */
+    transition: all 0.3s ease;
+    /* Adding font-family here as a local fallback since 'body' was removed */
+    font-family: Arial, sans-serif;
 }
 
+.donation-form-page:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(34, 139, 34, 0.22);
+    border-color: rgba(23, 102, 23, 0.8);
+}
+
+/* Heading H2 - Forest Green Style (Title) */
 .donation-form-page h2 {
-  margin-bottom: 20px;
-  color: #1e3a8a;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #228B22;
+    letter-spacing: 0.3px;
+    text-align: center;
 }
 
+/* Heading H3 - Section Titles within the form */
+.donation-form-page h3 {
+    margin-top: 10px; /* Space above section */
+    margin-bottom: 10px; /* Space below section title */
+    font-size: 18px;
+    font-weight: 600;
+    color: #176617; /* Darker green for section title */
+    border-bottom: 1px solid rgba(34, 139, 34, 0.1); /* Subtle separator */
+    padding-bottom: 5px;
+}
+
+
+/* Form structure */
 form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px; /* Reduced spacing between fields, matching NGO form */
 }
 
-input, textarea {
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 1rem;
+/* Inputs & textarea - Specific selectors to avoid styling radio/checkboxes like text fields */
+input:not([type="radio"]):not([type="checkbox"]), textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid rgba(34, 139, 34, 0.25);
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background-color: #fff;
+    transition: all 0.25s ease;
 }
 
+input:not([type="radio"]):not([type="checkbox"]):focus, textarea:focus {
+    border-color: #228B22;
+    box-shadow: 0 0 6px rgba(34, 139, 34, 0.2);
+    outline: none;
+}
+
+/* Button - Green Gradient Style */
 button {
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 6px;
-  cursor: pointer;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #228B22, #176617);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 18px rgba(34, 139, 34, 0.18);
+    margin-top: 6px;
 }
 
-.donation-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+button:hover {
+    background: linear-gradient(90deg, #176617, #0f4d0f);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(34, 139, 34, 0.25);
 }
 
-.donation-options label {
-  background: #e2e8f0;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
+/* Standard Checkbox/Radio Label Alignment (for 'Donate Anonymously') */
+form > label {
+    display: flex;
+    align-items: center; /* Align checkbox vertically with text */
+    gap: 8px;
+    font-size: 15px;
+    color: #333;
+}
+
+form > label input[type="checkbox"] {
+    width: auto; /* Allow checkbox to be its natural size */
+    margin-bottom: 0;
+    /* Reset specific input styles that don't apply to a small checkbox */
+    border: 1px solid rgba(34, 139, 34, 0.5);
+    padding: 0;
+    height: 18px;
+    width: 18px;
+}
+
+
+/* Donation Options Layout (Radio Buttons) */
+.donation-form-page .donation-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px; /* Adjusted spacing for clarity */
+    margin-bottom: 5px;
+}
+
+/* Individual Donation Option Labels (like toggle buttons) */
+.donation-form-page .donation-options label {
+    /* Overriding the standard label style to make these look like buttons */
+    background: #e9f5e9; /* Very light green background */
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(34, 139, 34, 0.2);
+    font-weight: 500;
+    color: #176617;
+    transition: all 0.2s ease;
+
+    /* Ensure the input inside doesn't interfere with the button look */
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+/* Style for when an option is selected (or hovered) */
+.donation-form-page .donation-options label:hover,
+/* Note: For robust 'checked' styling on the label element itself, you may need to add a class via React state, 
+   as pure CSS parent selection is limited. */
+.donation-form-page .donation-options label[data-checked="true"] {
+    background: #228B22;
+    color: white;
+    border-color: #176617;
+    box-shadow: 0 4px 8px rgba(34, 139, 34, 0.2);
+}
+
+
+/* Hide the actual radio input if using the label as the button */
+.donation-form-page .donation-options input[type="radio"] {
+    display: none;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 500px) {
+    .donation-form-page {
+        width: 92%;
+        padding: 30px;
+    }
+
+    .donation-form-page h2 {
+        font-size: 22px;
+    }
+
+    input, textarea, button {
+        font-size: 14px;
+    }
 }

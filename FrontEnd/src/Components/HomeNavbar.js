@@ -11,11 +11,11 @@ const HomeNavbar = () => {
 
   return (
     <nav className="navbar">
-      <div className="navbar-logo">DonationPlatform</div>
+      <div className="navbar-logo">SeedFund</div>
       <ul className="navbar-links">
         <li><NavLink to="/about">About Us</NavLink></li>
-        <li><NavLink to="/campaigns">Campaigns</NavLink></li>
-        <li><NavLink to="/donations">Donations</NavLink></li>
+        <li><NavLink to="/camplaignlist">Campaigns</NavLink></li>
+        
         <li><NavLink to="/contact">Contact Us</NavLink></li>
 
         {/* Login Dropdown */}
